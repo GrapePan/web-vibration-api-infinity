@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinity Vibration Test</title>
+</head>
+<body>
+    <h1>Infinity Vibration Test</h1>
+    <p><button id="start">Start Infinity Vibration</button></p>
+    <p><button id="stop">Stop Vibration</button></p>
+    <script>
+        let vibe = null;
+        function start() {
+            if (!('vibrate' in navigator)) return;
+            if (vibe) clearInterval(vibe);
+            navigator.vibrate(5000);
+            vibe = setInterval(() => {
+                navigator.vibrate(5000);
+            }, 4900);
+        }
+        function stop() {
+            clearInterval(vibe);
+            vibe = null;
+            navigator.vibrate(0);
+        }
+        document.querySelector("#start").addEventListener("click",()=>{
+            start();
+        });
+        document.querySelector("#stop").addEventListener("click",()=>{
+            stop();
+        });
+    </script>
+</body>
+</html>
